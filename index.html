@@ -1,1 +1,239 @@
-s
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kabar Hari Ini 💗</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #ffe4ed;
+  text-align: center;
+  color: #65404e;
+}
+
+.container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #e8a9bd55;
+}
+
+h2 {
+  color: #ed6991;
+}
+
+button {
+  background: #ff4f81;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+.option {
+  display: block;
+  text-align: left;
+  padding: 12px;
+  margin: 10px 0;
+  background: #fff0f5;
+  border-radius: 10px;
+}
+
+textarea {
+  width: 100%;
+  height: 100px;
+  padding: 12px;
+  border: 1px solid pink;
+  border-radius: 10px;
+  font-family: Arial;
+}
+
+#pertanyaan, #akhir {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="pembuka">
+
+<h2>Hai, apa kabar? 💗</h2>
+
+<p>Bagaimana harimu hari ini?</p>
+
+<p>Aku ingin mendengar sedikit cerita darimu.</p>
+
+<button onclick="mulai()">Mulai 🌷</button>
+
+</div>
+
+
+<div class="container" id="pertanyaan">
+
+<h2>Kabar Hari Ini 🌸</h2>
+
+<form id="formKabar">
+
+<p>1. Bagaimana perasaanmu hari ini?</p>
+
+<label class="option">
+<input type="radio" name="perasaan" value="Senang" required>
+😊 Senang
+</label>
+
+<label class="option">
+<input type="radio" name="perasaan" value="Biasa saja">
+😌 Biasa saja
+</label>
+
+<label class="option">
+<input type="radio" name="perasaan" value="Sedih">
+😔 Sedih
+</label>
+
+<label class="option">
+<input type="radio" name="perasaan" value="Lelah">
+🥺 Lelah
+</label>
+
+<label class="option">
+<input type="radio" name="perasaan" value="Campur aduk">
+💭 Campur aduk
+</label>
+
+
+<p>2. Bagaimana harimu berjalan?</p>
+
+<label class="option">
+<input type="radio" name="kegiatan" value="Menyenangkan" required>
+🌷 Menyenangkan
+</label>
+
+<label class="option">
+<input type="radio" name="kegiatan" value="Melelahkan">
+🌧️ Melelahkan
+</label>
+
+<label class="option">
+<input type="radio" name="kegiatan" value="Biasa saja">
+☁️ Biasa saja
+</label>
+
+
+<p>3. Ceritakan sedikit tentang harimu.</p>
+
+<textarea name="cerita"
+placeholder="Tulis ceritamu di sini..."
+required></textarea>
+
+
+<p>4. Ada pesan untukku?</p>
+
+<textarea name="pesan"
+placeholder="Tulis pesan di sini..."></textarea>
+
+
+<button type="submit" id="kirim">
+Kirim Jawaban 💌
+</button>
+
+<p id="status"></p>
+
+</form>
+</div>
+
+
+<div class="container" id="akhir">
+
+<h2>Terima Kasih 💗</h2>
+
+<p>Terima kasih sudah berbagi cerita hari ini.</p>
+
+<p>Semoga besok menjadi hari yang lebih baik. 🌷</p>
+
+</div>
+
+
+<script>
+
+// EMAILJS
+
+emailjs.init({
+  publicKey: "gFC8lxGhTWh6NlMVd"
+});
+
+
+// PINDAH HALAMAN
+
+function mulai() {
+
+  document.getElementById("pembuka").style.display = "none";
+
+  document.getElementById("pertanyaan").style.display = "block";
+
+}
+
+
+// KIRIM EMAIL
+
+document.getElementById("formKabar")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const tombol = document.getElementById("kirim");
+  const status = document.getElementById("status");
+
+  tombol.disabled = true;
+  tombol.innerText = "Mengirim...";
+
+  emailjs.sendForm(
+    "service_jfrlpai",
+    "template_7jr180b",
+    this
+  )
+
+  .then(function() {
+
+    document.getElementById("pertanyaan").style.display = "none";
+
+    document.getElementById("akhir").style.display = "block";
+
+  })
+
+  .catch(function(error) {
+
+    console.log(error);
+
+    status.innerText = "Gagal mengirim. Silakan coba lagi.";
+
+    tombol.disabled = false;
+    tombol.innerText = "Kirim Jawaban 💌";
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
